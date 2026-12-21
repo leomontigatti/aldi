@@ -41,6 +41,6 @@ gate:
 pr-title title:
     PR_TITLE={{ quote(title) }} python3 .github/scripts/check_pr_title.py
 
-# Create or update the GitHub labels in .github/labels.json (idempotent; needs gh and jq)
-labels-sync:
-    jq -r '.groups[][] | [.name, .color, .description] | @tsv' .github/labels.json | while IFS=$'\t' read -r name color description; do gh label create "$name" --color "$color" --description "$description" --force; done
+# Make the GitHub labels the shared set plus .github/labels.json (`args` passes through: --dry-run, --names)
+labels-sync *args:
+    python3 -I ~/.agents/workflow/labels/sync.py {{ args }}

@@ -19,5 +19,7 @@ Pandoc, packaged for Windows and macOS with `uv`.
 - `uv`: `docs.astral.sh/uv`, for installing tools and Python on Windows and macOS.
 - PyPI's JSON API for a package's versions, wheels per platform and `requires_python`.
 
-A finding a later decision will cite goes in `docs/research/<kebab-name>.md`, as
-[issue-tracker.md](issue-tracker.md#research-tickets) says.
+A research issue is answered by the shared `research` agent ([agent-configuration.md](agent-configuration.md#delegating-to-subagents))
+and its findings are posted as a comment with the source URL beside each claim. A finding a later decision will
+cite is also committed as `docs/research/<kebab-name>.md`, in a branch that goes through a PR like any other
+change.
