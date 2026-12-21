@@ -10,7 +10,7 @@ how a change to what a user sees is checked is [verification.md](./verification.
 Implementation happens in a local T3 Code session. Three entry points, by how much is still unknown:
 
 - **Small and clear** (a bug, a change to one area): say it in the thread, or write the issue with
-  what to build and its acceptance criteria and label it `ready-for-agent`. No PRD, no map. A session
+  what to build and its acceptance criteria and triage it: triaged means ready. No PRD. A session
   grabs it and runs the `implement` skill.
 - **Clear but big** (known shape, several slices): `/grilling` until the shape and the test seams are
   agreed, `/to-spec` to file the PRD ([PRD workflow](./issue-tracker.md#prd-workflow)), `/to-tickets`
@@ -19,10 +19,9 @@ Implementation happens in a local T3 Code session. Three entry points, by how mu
   subagents, merges each onto its branch and one draft PR, ticking each in the PR body's
   `## Sub-issues` list as it lands ([pull-requests.md](./pull-requests.md#prd-prs)), and reviews and
   babysits the chain once at the end: a resumed session reads the list, never the scrollback.
-- **Foggy** (decisions nobody has made yet): `/wayfinder`. The map's tickets are grilling, research,
-  prototype or task; a prototype is a throwaway artifact whose result is a decision on its ticket,
-  never another PRD. The map ends with one or more PRDs, per the exit shapes in
-  [issue-tracker.md](./issue-tracker.md#wayfinding-operations).
+- **Foggy** (decisions nobody has made yet): `/grilling` on the open decisions, `/prototype` where a
+  design question needs a throwaway answer, research per [research.md](./research.md); a decision Leo
+  owes is an issue labelled `question`. Once the shape is settled, it is one of the two entries above.
 
 A request in the thread names the finish line and the allowed stops, so the session knows when it is
 done and when to ask:
@@ -81,4 +80,4 @@ it. If reading the relevant code answers the question, leave it out.
 - A session's plan, research notes and scratch files stay out of the repo. The issue and the PR are
   the record of the work. Only a plan that has to outlive its session is committed, as
   `docs/plans/<kebab-name>.md`, and is deleted when its work lands. Research that is a durable primary
-  source goes under `docs/research/` per [issue-tracker.md](./issue-tracker.md#research-tickets).
+  source goes under `docs/research/` per [research.md](./research.md).
